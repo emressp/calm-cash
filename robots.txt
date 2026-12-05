@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /calm-cash/
+Disallow: /calm-cash/app-yerf72o22qxz/

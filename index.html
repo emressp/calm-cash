@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calm Cash — the safe-to-spend budget app that works offline</title>
+<meta name="description" content="Calm Cash: one big number that tells you what you can safely spend today. A one-time-purchase budget app that runs offline in your browser. No account, no subscription, no bank login.">
+<meta property="og:title" content="Calm Cash — your safe-to-spend number, every day">
+<meta property="og:description" content="A calm, one-number budget app for your browser. Pay once, use it offline forever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161214;--mute:#5d574f;--line:#e6dfd2;--paper:#f6f1e8;--card:#fffdf8;--gold:#b68a2e;--burg:#6d1a2c;--teal:#2b6f62;--tealbg:#e4f3ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+a{color:inherit}
+.wrap{width:min(920px,calc(100% - 40px));margin:0 auto}
+.narrow{width:min(720px,calc(100% - 40px));margin:0 auto}
+.top{padding:26px 0 0;display:flex;align-items:center;justify-content:space-between}
+.wordmark{font-family:"IBM Plex Serif",Georgia,serif;font-size:24px;font-weight:600;letter-spacing:-.03em;margin:0;text-decoration:none}
+.tag{color:var(--gold);font-weight:500;font-size:13px;letter-spacing:.04em}
+.hero{padding:44px 0 36px;display:grid;gap:34px;grid-template-columns:1.1fr .9fr;align-items:center}
+.flag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--burg);background:#f6e6c8;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-size:clamp(34px,5.4vw,52px);line-height:1.08;margin:0 0 16px;font-weight:600;letter-spacing:-.025em}
+.lede{font-size:18px;color:var(--mute);margin:0 0 22px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.buy{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;background:linear-gradient(135deg,#f0d78c,#c9a04a);color:#2a1a08;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;white-space:nowrap}
+.buy:hover{filter:brightness(1.05)}
+.price{font-weight:600}
+.price small{color:var(--mute);font-weight:400;display:block;font-size:13px}
+.shot{border-radius:26px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(40,28,16,.14);width:100%;height:auto;display:block;background:#fff}
+.phones{display:flex;gap:14px;justify-content:center}
+.phones img{width:48%}
+.phones img:nth-child(2){margin-top:34px}
+section{padding:34px 0}
+h2{font-family:"IBM Plex Serif",Georgia,serif;font-size:30px;line-height:1.15;margin:0 0 12px;font-weight:600;letter-spacing:-.02em}
+.sub{color:var(--mute);margin:0 0 22px;font-size:17px}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 10px 30px rgba(40,28,16,.05)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.num{font-family:"IBM Plex Serif",Georgia,serif;color:var(--teal);font-size:30px;font-weight:600;line-height:1}
+.example{background:var(--tealbg);border:1px solid #bfdccb;border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.example .big{font-family:"IBM Plex Serif",Georgia,serif;font-size:60px;color:#14583a;font-weight:600;line-height:1;margin:6px 0}
+.example ul{margin:0;padding:0;list-style:none;font-size:15.5px}
+.example li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px dashed #a9cdb8}
+.example li:first-child{border-top:0}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.ticks li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 44px;position:relative;font-size:15.5px}
+.ticks li:before{content:"";position:absolute;left:16px;top:17px;width:14px;height:8px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--mute)}
+.final{text-align:center;padding:30px 0 20px}
+.final .buy{margin-top:8px}
+footer{padding:20px 0 50px;color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:780px){
+  .hero{grid-template-columns:1fr;padding-top:26px}
+  .cards,.ticks,.example{grid-template-columns:1fr}
+  .cta{flex-direction:column;align-items:stretch}
+  .buy{width:100%}
+  .phones{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="wordmark" href="https://emressp.github.io/shop/">Emress</a><span class="tag">Digital products</span></div>
+
+  <header class="hero">
+    <div>
+      <div class="flag">One-time purchase · works offline</div>
+      <h1>One calm number: what you can safely spend today.</h1>
+      <p class="lede">Calm Cash sets aside your bills, savings goals and a safety buffer first. What's left is split across the days until payday, so you can look at one number and relax.</p>
+      <div class="cta">
+        <!-- TODO: replace REPLACE_WITH_BUY_LINK with the real checkout URL before publishing -->
+        <a class="buy" href="REPLACE_WITH_BUY_LINK" rel="noopener">Get Calm Cash — $12</a>
+        <div class="price">$12 one-time<small>No subscription. No account. Yours to keep.</small></div>
+      </div>
+    </div>
+    <div class="phones">
+      <img class="shot" src="img/phone-today.png" width="390" height="844" alt="Calm Cash dashboard on a phone showing a large green safe-to-spend-today amount and a log-your-spending box.">
+      <img class="shot" src="img/phone-today-dark.png" width="390" height="844" alt="The same dashboard in dark mode.">
+    </div>
+  </header>
+</div>
+
+<div class="wrap">
+  <section>
+    <h2>Budgeting that doesn't need a spreadsheet degree</h2>
+    <p class="sub">Most budgets ask you to track every category. Calm Cash asks one question: "Can I spend this today?"</p>
+    <div class="example">
+      <div>
+        <div class="tag">SAFE TO SPEND TODAY</div>
+        <div class="big">$35.71</div>
+        <p style="margin:0;color:#14583a">…and $250.00 for the next 7 days.</p>
+      </div>
+      <ul aria-label="Worked example">
+        <li><span>Money in your account</span><b>$1,000.00</b></li>
+        <li><span>Rent and phone due before payday</span><b>− $650.00</b></li>
+        <li><span>Safety buffer</span><b>− $100.00</b></li>
+        <li><span>Left to spread over 7 days</span><b>$250.00</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="sub">Two minutes of setup, then 5 seconds a day.</p>
+    <div class="cards">
+      <div class="card"><div class="num">1</div><h3>Answer five easy questions</h3><p>How you get paid, what you have now, your regular bills, a buffer and any savings goals. A friendly setup walks you through it.</p></div>
+      <div class="card"><div class="num">2</div><h3>Log what you spend</h3><p>Type an amount, tap a category, done. Your number updates instantly, in green, amber or red.</p></div>
+      <div class="card"><div class="num">3</div><h3>Check one number</h3><p>Your bills are already covered, so what you see is truly yours to spend. Overspend today and tomorrow adjusts by itself.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Made for brains that find budgeting hard</h2>
+    <p class="sub">Calm layout, big numbers, as few steps as possible. Colors help, and words say the same thing, so nothing relies on color alone.</p>
+    <div class="phones" style="justify-content:flex-start;gap:18px">
+      <img class="shot" style="width:calc(33% - 10px)" src="img/phone-month.png" width="390" height="844" alt="Month view with a calendar showing spending, bills and income days.">
+      <img class="shot" style="width:calc(33% - 10px);margin-top:0" src="img/phone-goals.png" width="390" height="844" alt="Goals and buffer screen.">
+      <img class="shot" style="width:calc(33% - 10px);margin-top:0" src="img/phone-setup.png" width="390" height="844" alt="Friendly first-run setup.">
+    </div>
+  </section>
+
+  <section>
+    <h2>What's inside</h2>
+    <ul class="ticks">
+      <li>Safe to spend <b>today</b> and <b>this week</b></li>
+      <li>Regular pay <b>or irregular income</b> (freelance, gigs, tips)</li>
+      <li>Recurring bills set aside before payday</li>
+      <li>Savings goals and a safety buffer</li>
+      <li>5-second spending quick-log with live preview</li>
+      <li>Upcoming bills with a one-tap "Paid"</li>
+      <li>Month view: calendar, totals and where it went</li>
+      <li>First-run setup wizard and optional sample data</li>
+      <li>USD, GBP, EUR, CAD, AUD and NGN</li>
+      <li>Light and dark mode, phone friendly</li>
+      <li>Backup and restore with a JSON file</li>
+      <li>Works offline. Nothing is ever uploaded</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Private by design</h2>
+    <div class="cards">
+      <div class="card"><h3>No account</h3><p>Open the file and start. There is nothing to sign up for.</p></div>
+      <div class="card"><h3>No bank login</h3><p>You type in what you spend. Your bank details never go near the app.</p></div>
+      <div class="card"><h3>Stays on your device</h3><p>Your data is saved in your own browser. No servers, no tracking, no external requests.</p></div>
+    </div>
+  </section>
+
+  <section class="narrow" style="padding-left:0;padding-right:0">
+    <h2>Questions</h2>
+    <details><summary>How do I use it?</summary><p>You get a single file, Calm-Cash.html. On a computer, double-click Calm-Cash.html to open it in Chrome, Edge, Firefox or Safari. On Android, open the file with Chrome. iPhone and iPad buyers get a private link and three Add-to-Home-Screen steps in the download, so they never have to wrestle with the file. A short quick-start guide is included.</p></details>
+    <details><summary>Does it connect to my bank?</summary><p>No. Calm Cash is a manual app, which is what keeps it private and simple. You enter your balance and log your spending.</p></details>
+    <details><summary>Where is my data stored?</summary><p>In your browser's local storage on your device. Use Export backup now and then, and Import backup to restore or move to another device.</p></details>
+    <details><summary>Can I use it with irregular income?</summary><p>Yes. Choose "Irregular income", log each payment when it arrives, and Calm Cash spreads the money you actually have across the next 7 to 60 days.</p></details>
+    <details><summary>Is it a subscription?</summary><p>No. It's a one-time purchase, and you keep the file.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. Calm Cash is a planning tool that does simple arithmetic on the numbers you enter.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>Pay once. Know your number every day.</h2>
+    <p class="sub">$12 one-time · instant download · works offline</p>
+    <a class="buy" href="REPLACE_WITH_BUY_LINK" rel="noopener">Get Calm Cash — $12</a>
+  </section>
+</div>
+<footer>
+  <p>More products in the <a href="https://emressp.github.io/shop/">shop</a>.</p>
+</footer>
+</body>
+</html>
