@@ -1,3 +1,4 @@
 User-agent: *
-Allow: /calm-cash/
-Disallow: /calm-cash/app-yerf72o22qxz/
+Allow: /
+
+Sitemap: https://emressp.github.io/calm-cash/sitemap.xml
